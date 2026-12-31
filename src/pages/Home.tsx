@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { motion } from 'motion/react';
-import { ArrowRight, Clock, Quote, Play, Music, FileText, ChevronRight, Youtube, Church, HandHeart, Heart, Sparkles, Users } from 'lucide-react';
+import { ArrowRight, Clock, Quote, Play, Music, FileText, ChevronRight, Youtube, Church, HandHeart, Heart, Sparkles, Users, MapPin } from 'lucide-react';
 import { Page } from '../types';
 import { MINISTRIES, UPCOMING_EVENTS, LATEST_SERMONS } from '../constants';
 import { fetchLatestVideos, YouTubeVideo } from '../services/youtubeService';
@@ -49,16 +49,16 @@ export const HomePage: React.FC<HomePageProps> = ({ navigate }) => {
       {/* Hero Section */}
       <section className="relative h-screen flex items-center justify-center overflow-hidden">
         <div className="absolute inset-0 z-0">
-          <img 
-            src="https://images.unsplash.com/photo-1515162305285-0293e4767cc2?auto=format&fit=crop&q=80&w=1920" 
-            alt="Worship" 
+          <img
+            src="https://images.unsplash.com/photo-1515162305285-0293e4767cc2?auto=format&fit=crop&q=80&w=1920"
+            alt="Worship"
             className="w-full h-full object-cover"
             referrerPolicy="no-referrer"
             loading="lazy"
           />
           <div className="absolute inset-0 hero-gradient"></div>
         </div>
-        
+
         <div className="relative z-10 max-w-[1200px] mx-auto px-4">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
@@ -66,7 +66,7 @@ export const HomePage: React.FC<HomePageProps> = ({ navigate }) => {
             transition={{ duration: 0.8 }}
             className="flex flex-col items-center text-center"
           >
-            <span className="inline-block text-secondary font-bold uppercase tracking-[0.3em] text-sm mb-6">Joshua Missions</span>
+            <span className="inline-block text-secondary font-bold uppercase tracking-[0.3em] text-xl mb-6">Joshua Missions</span>
             <h1 className="text-4xl sm:text-6xl md:text-8xl text-warm-white font-serif leading-tight mb-8 text-center w-full">
               Inheriting <br />
               <span className="italic text-secondary">The Promises.</span>
@@ -75,16 +75,16 @@ export const HomePage: React.FC<HomePageProps> = ({ navigate }) => {
               Joshua Missions Church is dedicated to prayer, spiritual growth, and community transformation through the love of Christ.
             </p>
             <div className="flex flex-col md:flex-row items-center justify-center gap-6 md:gap-10">
-              <button 
+              <button
                 onClick={() => navigate('contact')}
                 className="w-full md:w-auto bg-secondary text-primary px-10 py-4 rounded-full font-bold uppercase tracking-widest hover:scale-105 transition-transform cursor-pointer"
               >
                 Join Worship
               </button>
-              
+
               <div className="hidden md:block w-px h-10 bg-gradient-to-b from-secondary/50 to-transparent self-center"></div>
-              
-              <button 
+
+              <button
                 onClick={() => navigate('sermons')}
                 className="w-full md:w-auto border border-warm-white/30 text-warm-white px-10 py-4 rounded-full font-bold uppercase tracking-widest hover:bg-warm-white/10 transition-all cursor-pointer"
               >
@@ -101,9 +101,9 @@ export const HomePage: React.FC<HomePageProps> = ({ navigate }) => {
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-20 items-center">
             <div className="relative">
               <div className="aspect-[4/5] rounded-2xl overflow-hidden shadow-2xl">
-                <img 
-                  src="https://images.unsplash.com/photo-1541976844346-f18aeac57b06?auto=format&fit=crop&q=80&w=1200" 
-                  alt="Community" 
+                <img
+                  src="https://images.unsplash.com/photo-1541976844346-f18aeac57b06?auto=format&fit=crop&q=80&w=1200"
+                  alt="Community"
                   className="w-full h-full object-cover"
                   referrerPolicy="no-referrer"
                   loading="lazy"
@@ -120,7 +120,7 @@ export const HomePage: React.FC<HomePageProps> = ({ navigate }) => {
               <p className="text-primary/70 text-lg leading-relaxed mb-8">
                 Joshua Missions Trust was founded with a singular vision: to be a beacon of hope in a world that needs the light of Christ. What started as a small prayer gathering has grown into a vibrant community dedicated to spiritual excellence and social impact.
               </p>
-              <button 
+              <button
                 onClick={() => navigate('about')}
                 className="group flex items-center gap-3 text-primary font-bold uppercase tracking-widest text-sm hover:text-secondary transition-colors mx-auto lg:mx-0"
               >
@@ -134,32 +134,210 @@ export const HomePage: React.FC<HomePageProps> = ({ navigate }) => {
       {/* Weekly Worship Schedule */}
       <section className="py-24 bg-accent-beige">
         <div className="max-w-[1440px] mx-auto px-4">
-          <div className="text-center mb-16">
-            <span className="text-secondary font-bold uppercase tracking-widest text-sm mb-4 block">Gather With Us</span>
-            <h2 className="text-4xl md:text-5xl font-serif text-primary">Weekly Worship Schedule</h2>
+          <div className="flex flex-col md:flex-row justify-between items-center md:items-end mb-14 gap-6 text-center md:text-left">
+            <div className="max-w-2xl">
+              <span className="text-secondary font-bold uppercase tracking-widest text-sm mb-4 block">Gather With Us</span>
+              <h2 className="text-4xl md:text-5xl font-serif text-primary">Weekly Worship Schedule</h2>
+            </div>
+            <div className="flex items-center gap-2 text-primary/60 text-xs font-bold uppercase tracking-widest">
+              <MapPin className="w-4 h-4 text-secondary shrink-0" />
+              <span>Ashok Nagar, Chennai</span>
+            </div>
           </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
-            {[
-              { title: 'Sunday Worship', time: '5:00 AM, 7:00 AM, 9:00 AM', desc: 'Main service with worship and word.', icon: Church },
-              { title: 'Daily Prayer', time: 'Mon - Fri 5:00 AM', desc: 'Early Morning Prayer & Praise.', icon: HandHeart },
-              { title: 'Daily Worship', time: 'Mon to Fri 7:00 PM', desc: 'Evening Praise & Worship.', icon: Music },
-              { title: 'Mizpah Fasting Prayer', time: 'Friday, 10:30 AM', desc: 'A day of seeking God with fasting.', icon: Heart },
-              { title: 'Promise Service', time: '1st of Every Month 5:00 AM', desc: 'Promise of God with Communion.', icon: Sparkles },
-              { title: 'Youth Meeting', time: '2nd Sunday 5:30 PM', desc: 'Leading the Generations into God.', icon: Users },
-            ].map((item, i) => (
-              <motion.div 
-                key={i}
-                whileHover={{ y: -10 }}
-                className="bg-warm-white p-8 rounded-2xl shadow-sm border border-primary/5 text-center h-full flex flex-col justify-center"
-              >
-                <div className="w-12 h-12 bg-primary/5 rounded-full flex items-center justify-center mx-auto mb-6">
-                  <item.icon className="w-6 h-6 text-secondary" />
+
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+            {/* Featured Sunday Worship Card */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5 }}
+              className="lg:col-span-5 bg-primary text-warm-white rounded-3xl p-8 md:p-10 relative overflow-hidden flex flex-col justify-between shadow-xl group"
+            >
+              <div className="absolute inset-0 overflow-hidden">
+                <img
+                  src="https://images.unsplash.com/photo-1515162305285-0293e4767cc2?auto=format&fit=crop&q=80&w=1000"
+                  alt="Sunday Worship"
+                  className="w-full h-full object-cover opacity-45 blur-[4px] scale-110 transition-all duration-700 group-hover:blur-[2px] group-hover:scale-105"
+                  referrerPolicy="no-referrer"
+                  loading="lazy"
+                />
+              </div>
+              <div className="absolute inset-0 bg-gradient-to-b from-primary/65 via-primary/75 to-primary/95"></div>
+
+              <div className="relative z-10">
+                <div className="flex items-center justify-between gap-4 mb-10">
+                  <span className="bg-secondary/20 text-secondary border border-secondary/30 px-4 py-1.5 rounded-full text-[10px] font-bold uppercase tracking-[0.2em]">
+                    Main Service · Weekly
+                  </span>
+                  <div className="w-12 h-12 rounded-full bg-warm-white/10 border border-warm-white/15 flex items-center justify-center shrink-0">
+                    <Church className="w-6 h-6 text-secondary" />
+                  </div>
                 </div>
-                <h3 className="font-serif text-xl font-bold mb-3 text-primary">{item.title}</h3>
-                <p className="text-secondary font-bold text-sm mb-4">{item.time}</p>
-                <p className="text-primary/60 text-sm leading-relaxed">{item.desc}</p>
+
+                <h3 className="font-serif text-4xl md:text-5xl text-warm-white mb-4 leading-tight">
+                  Sunday <span className="italic text-secondary">Worship</span>
+                </h3>
+                <p className="text-warm-white/75 text-base leading-relaxed mb-8 max-w-md">
+                  Main service with worship and the Word. Join any of our three morning gatherings.
+                </p>
+
+                <div className="grid grid-cols-3 gap-3 mb-10">
+                  {['5:00 AM', '7:00 AM', '9:00 AM'].map((time) => (
+                    <div
+                      key={time}
+                      className="bg-warm-white/10 backdrop-blur-sm border border-secondary/30 rounded-2xl py-3.5 px-2 text-center"
+                    >
+                      <Clock className="w-3.5 h-3.5 text-secondary mx-auto mb-1.5" />
+                      <span className="text-warm-white font-bold text-xs sm:text-sm tracking-wide whitespace-nowrap">
+                        {time}
+                      </span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              <div className="relative z-10 pt-6 border-t border-warm-white/15 flex flex-wrap items-center justify-between gap-4">
+                <button
+                  onClick={() => navigate('contact')}
+                  className="inline-flex items-center gap-2 bg-secondary text-primary px-7 py-3 rounded-full text-xs font-bold uppercase tracking-widest hover:bg-warm-white transition-colors cursor-pointer"
+                >
+                  Plan Your Visit <ArrowRight className="w-3.5 h-3.5" />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => navigate('contact')}
+                  className="text-warm-white/70 hover:text-secondary text-xs font-bold uppercase tracking-widest transition-colors cursor-pointer"
+                >
+                  Directions
+                </button>
+              </div>
+            </motion.div>
+
+            {/* Other Regular Gatherings */}
+            <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-5">
+              {[
+                {
+                  title: 'Daily Prayer',
+                  frequency: 'Daily',
+                  time: 'Mon–Fri · 5:00 AM',
+                  desc: 'Early Morning Prayer & Praise.',
+                  icon: HandHeart,
+                  image: 'https://images.unsplash.com/photo-1507692049790-de58290a4334?auto=format&fit=crop&q=80&w=900',
+                },
+                {
+                  title: 'Daily Worship',
+                  frequency: 'Daily',
+                  time: 'Mon–Fri · 7:00 PM',
+                  desc: 'Evening Praise & Worship.',
+                  icon: Music,
+                  image: 'https://images.unsplash.com/photo-1511632765486-a01980e01a18?auto=format&fit=crop&q=80&w=900',
+                },
+                {
+                  title: 'Mizpah Fasting Prayer',
+                  frequency: 'Weekly',
+                  time: 'Friday · 10:30 AM',
+                  desc: 'A day of seeking God with fasting.',
+                  icon: Heart,
+                  image: 'https://images.unsplash.com/photo-1548625361-195fe5772df8?auto=format&fit=crop&q=80&w=900',
+                },
+                {
+                  title: 'Youth Meeting',
+                  frequency: 'Monthly',
+                  time: '2nd Sunday · 5:30 PM',
+                  desc: 'Leading the Generations into God.',
+                  icon: Users,
+                  image: 'https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&q=80&w=900',
+                },
+              ].map((item, i) => (
+                <motion.div
+                  key={item.title}
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.45, delay: i * 0.06 }}
+                  className="group relative overflow-hidden bg-warm-white p-7 rounded-3xl border border-primary/5 hover:border-secondary/40 shadow-sm hover:shadow-xl transition-all duration-300 hover:-translate-y-1 flex flex-col justify-between"
+                >
+                  <div className="absolute inset-0 overflow-hidden pointer-events-none">
+                    <img
+                      src={item.image}
+                      alt={item.title}
+                      className="w-full h-full object-cover opacity-55 blur-[5px] scale-110 transition-all duration-700 group-hover:blur-[2px] group-hover:scale-105 group-hover:opacity-65"
+                      referrerPolicy="no-referrer"
+                      loading="lazy"
+                    />
+                  </div>
+                  <div className="absolute inset-0 bg-gradient-to-br from-warm-white/85 via-warm-white/78 to-warm-white/90 group-hover:from-warm-white/78 group-hover:via-warm-white/70 group-hover:to-warm-white/85 transition-all duration-500 pointer-events-none"></div>
+
+                  <div className="relative z-10">
+                    <div className="flex items-center justify-between mb-6">
+                      <span className="bg-secondary/15 backdrop-blur-sm text-secondary px-3.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-[0.2em]">
+                        {item.frequency}
+                      </span>
+                      <div className="w-11 h-11 bg-warm-white/80 backdrop-blur-sm group-hover:bg-primary rounded-2xl flex items-center justify-center transition-colors duration-300 shadow-sm">
+                        <item.icon className="w-5 h-5 text-secondary transition-colors duration-300" />
+                      </div>
+                    </div>
+                    <h3 className="font-serif text-2xl font-bold text-primary mb-2 group-hover:text-secondary transition-colors">
+                      {item.title}
+                    </h3>
+                    <p className="text-primary/70 text-sm leading-relaxed mb-6">{item.desc}</p>
+                  </div>
+                  <div className="relative z-10 pt-4 border-t border-primary/10 flex items-center gap-2 text-secondary font-bold text-xs uppercase tracking-wider">
+                    <Clock className="w-3.5 h-3.5 shrink-0" />
+                    <span>{item.time}</span>
+                  </div>
+                </motion.div>
+              ))}
+
+              {/* Featured Monthly Promise Service */}
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.45, delay: 0.24 }}
+                className="sm:col-span-2 group relative overflow-hidden bg-warm-white p-7 md:p-8 rounded-3xl border border-secondary/35 hover:border-secondary shadow-sm hover:shadow-xl transition-all duration-300 hover:-translate-y-1 flex flex-col sm:flex-row sm:items-center justify-between gap-6"
+              >
+                <div className="absolute inset-0 overflow-hidden pointer-events-none">
+                  <img
+                    src="https://images.unsplash.com/photo-1541976844346-f18aeac57b06?auto=format&fit=crop&q=80&w=1000"
+                    alt="Promise Service"
+                    className="w-full h-full object-cover opacity-50 blur-[5px] scale-110 transition-all duration-700 group-hover:blur-[2px] group-hover:scale-105 group-hover:opacity-60"
+                    referrerPolicy="no-referrer"
+                    loading="lazy"
+                  />
+                </div>
+                <div className="absolute inset-0 bg-gradient-to-r from-warm-white/90 via-warm-white/80 to-accent-beige/85 group-hover:from-warm-white/82 group-hover:via-warm-white/72 group-hover:to-accent-beige/78 transition-all duration-500 pointer-events-none"></div>
+
+                <div className="relative z-10 flex items-start sm:items-center gap-5">
+                  <div className="w-14 h-14 bg-warm-white/80 backdrop-blur-sm group-hover:bg-primary rounded-2xl flex items-center justify-center shrink-0 transition-colors duration-300 shadow-sm">
+                    <Sparkles className="w-6 h-6 text-secondary" />
+                  </div>
+                  <div>
+                    <div className="flex flex-wrap items-center gap-2.5 mb-2">
+                      <span className="bg-primary text-warm-white px-3 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-[0.2em]">
+                        Monthly Special
+                      </span>
+                      <span className="text-secondary font-bold text-xs uppercase tracking-wider inline-flex items-center gap-1.5">
+                        <Clock className="w-3.5 h-3.5" /> 1st of Every Month · 5:00 AM
+                      </span>
+                    </div>
+                    <h3 className="font-serif text-2xl md:text-3xl font-bold text-primary mb-1 group-hover:text-secondary transition-colors">
+                      Promise Service
+                    </h3>
+                    <p className="text-primary/70 text-sm leading-relaxed">
+                      Promise of God with Communion.
+                    </p>
+                  </div>
+                </div>
+                <button
+                  onClick={() => navigate('contact')}
+                  className="relative z-10 inline-flex items-center gap-2 text-primary font-bold uppercase tracking-widest text-xs hover:text-secondary transition-colors shrink-0 cursor-pointer self-start sm:self-center"
+                >
+                  Join Us <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                </button>
               </motion.div>
-            ))}
+            </div>
           </div>
         </div>
       </section>
@@ -172,7 +350,7 @@ export const HomePage: React.FC<HomePageProps> = ({ navigate }) => {
               <span className="text-secondary font-bold uppercase tracking-widest text-sm mb-4 block">Our Ministries</span>
               <h2 className="text-4xl md:text-5xl font-serif text-primary">Engaging Every Generation</h2>
             </div>
-            <button 
+            <button
               onClick={() => navigate('ministries')}
               className="bg-primary text-warm-white px-8 py-3 rounded-full text-sm font-bold uppercase tracking-widest hover:bg-secondary transition-colors"
             >
@@ -182,8 +360,8 @@ export const HomePage: React.FC<HomePageProps> = ({ navigate }) => {
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
             {MINISTRIES.slice(0, 3).map((m, i) => (
               <div key={i} className="group relative overflow-hidden rounded-2xl aspect-[4/5]">
-                <img 
-                  src={`${i === 0 ? 'https://images.unsplash.com/photo-1507692049790-de58290a4334' : i === 1 ? 'https://images.unsplash.com/photo-1523240795612-9a054b0db644' : 'https://images.unsplash.com/photo-1488521787991-ed7bbaae773c'}?auto=format&fit=crop&q=80&w=800`} 
+                <img
+                  src={`${i === 0 ? 'https://images.unsplash.com/photo-1507692049790-de58290a4334' : i === 1 ? 'https://images.unsplash.com/photo-1523240795612-9a054b0db644' : 'https://images.unsplash.com/photo-1488521787991-ed7bbaae773c'}?auto=format&fit=crop&q=80&w=800`}
                   alt={m.title}
                   className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
                   referrerPolicy="no-referrer"
@@ -237,9 +415,9 @@ export const HomePage: React.FC<HomePageProps> = ({ navigate }) => {
             </div>
             <div className="relative mt-12 lg:mt-0">
               <div className="aspect-square max-w-md mx-auto rounded-full overflow-hidden border-8 border-warm-white/10 p-4">
-                <img 
-                  src="https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?auto=format&fit=crop&q=80&w=1200" 
-                  alt="Impact" 
+                <img
+                  src="https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?auto=format&fit=crop&q=80&w=1200"
+                  alt="Impact"
                   className="w-full h-full object-cover rounded-full"
                   referrerPolicy="no-referrer"
                   loading="lazy"
@@ -263,25 +441,25 @@ export const HomePage: React.FC<HomePageProps> = ({ navigate }) => {
               <span className="text-secondary font-bold uppercase tracking-widest text-sm mb-4 block">Spiritual Nourishment</span>
               <h2 className="text-4xl md:text-5xl font-serif text-primary">Latest Sermons</h2>
             </div>
-            <button 
+            <button
               onClick={() => navigate('sermons')}
               className="bg-primary text-warm-white px-8 py-3 rounded-full text-sm font-bold uppercase tracking-widest hover:bg-secondary transition-colors"
             >
               View All Sermons
             </button>
           </div>
-          
+
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             {displaySermons.map((sermon) => (
-              <div 
-                key={sermon.id} 
+              <div
+                key={sermon.id}
                 className="group cursor-pointer"
                 onClick={() => sermon.type === 'video' && window.open(`https://www.youtube.com/watch?v=${sermon.id}`, '_blank')}
               >
                 <div className="relative aspect-video rounded-2xl overflow-hidden mb-6">
-                  <img 
-                    src={sermon.thumbnail} 
-                    alt={sermon.title} 
+                  <img
+                    src={sermon.thumbnail}
+                    alt={sermon.title}
                     className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                     loading="lazy"
                   />

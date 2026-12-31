@@ -71,6 +71,7 @@ export const ContactPage: React.FC = () => {
                   <label className="block text-[10px] uppercase tracking-widest font-bold text-primary/40 mb-2">Subject</label>
                   <select className="w-full bg-accent-beige border-none rounded-xl p-4 focus:ring-2 focus:ring-secondary transition-all">
                     <option>Prayer Request</option>
+                    <option>Share a Testimony</option>
                     <option>General Inquiry</option>
                     <option>Counseling Request</option>
                     <option>Volunteer Interest</option>

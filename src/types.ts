@@ -1,4 +1,4 @@
-export type Page = 'home' | 'about' | 'ministries' | 'events' | 'sermons' | 'gallery' | 'donate' | 'contact';
+export type Page = 'home' | 'about' | 'ministries' | 'events' | 'sermons' | 'gallery' | 'testimonials' | 'donate' | 'contact';
 
 export interface NavItem {
   label: string;
@@ -27,4 +27,13 @@ export interface Sermon {
   date: string;
   type: 'video' | 'audio' | 'text';
   thumbnail: string;
+}
+
+export interface Testimonial {
+  id: string;
+  name: string;
+  role: string;
+  category: 'Prayer' | 'Healing' | 'Family' | 'Community' | 'Youth';
+  quote: string;
+  date: string;
 }

@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { 
   Menu, X, MapPin, Phone, Mail, 
@@ -19,6 +19,7 @@ import { MinistriesPage } from './pages/Ministries';
 import { EventsPage } from './pages/Events';
 import { SermonsPage } from './pages/Sermons';
 import { GalleryPage } from './pages/Gallery';
+import { TestimonialsPage } from './pages/Testimonials';
 import { DonatePage } from './pages/Donate';
 import { ContactPage } from './pages/Contact';
 
@@ -26,10 +27,28 @@ export default function App() {
   const [currentPage, setCurrentPage] = useState<Page>('home');
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [isHeaderVisible, setIsHeaderVisible] = useState(true);
+  const lastScrollY = useRef(0);
 
   useEffect(() => {
-    const handleScroll = () => setScrolled(window.scrollY > 50);
-    window.addEventListener('scroll', handleScroll);
+    const handleScroll = () => {
+      const currentScrollY = Math.max(window.scrollY, 0);
+      setScrolled(currentScrollY > 50);
+
+      if (currentScrollY <= 80) {
+        setIsHeaderVisible(true);
+        lastScrollY.current = currentScrollY;
+        return;
+      }
+
+      const diff = currentScrollY - lastScrollY.current;
+      if (Math.abs(diff) > 8) {
+        setIsHeaderVisible(diff < 0);
+        lastScrollY.current = currentScrollY;
+      }
+    };
+
+    window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
@@ -47,6 +66,8 @@ export default function App() {
   const navigate = (page: Page) => {
     setCurrentPage(page);
     setIsMenuOpen(false);
+    setIsHeaderVisible(true);
+    lastScrollY.current = Math.max(window.scrollY, 0);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
@@ -58,6 +79,7 @@ export default function App() {
       case 'events': return <EventsPage />;
       case 'sermons': return <SermonsPage />;
       case 'gallery': return <GalleryPage />;
+      case 'testimonials': return <TestimonialsPage navigate={navigate} />;
       case 'donate': return <DonatePage />;
       case 'contact': return <ContactPage />;
       default: return <HomePage navigate={navigate} />;
@@ -69,9 +91,9 @@ export default function App() {
   return (
     <div className="min-h-screen flex flex-col">
       {/* Navigation */}
-      <nav className={`fixed w-full z-50 transition-all duration-300 ${
+      <nav className={`fixed top-0 left-0 w-full z-50 transition-all duration-300 ${
         (scrolled || !isHome) ? 'glass-nav py-3' : 'bg-transparent py-6'
-      }`}>
+      } ${isHeaderVisible || isMenuOpen ? 'translate-y-0' : '-translate-y-full'}`}>
         <div className="max-w-[1440px] mx-auto px-4 flex justify-between items-center">
           <div 
             className="flex items-center cursor-pointer group"
